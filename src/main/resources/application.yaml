@@ -1,6 +1,6 @@
 spring:
   application:
-    name: libraryAPI
+    name: bibliotecaApi
 
   datasource:
     url: jdbc:mysql://localhost:3307/library_db?createDatabaseIfNotExist=true

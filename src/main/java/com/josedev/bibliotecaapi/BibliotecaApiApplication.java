@@ -1,13 +1,13 @@
-package com.josedev.libraryapi;
+package com.josedev.bibliotecaapi;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class LibraryApiApplication {
+public class BibliotecaApiApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(LibraryApiApplication.class, args);
+        SpringApplication.run(BibliotecaApiApplication.class, args);
     }
 
 }

@@ -1,10 +1,10 @@
-package com.josedev.libraryapi;
+package com.josedev.bibliotecaapi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class LibraryApiApplicationTests {
+class BibliotecaApiApplicationTests {
 
     @Test
     void contextLoads() {
