@@ -30,4 +30,8 @@ public class LivroEntity {
 
 	private Integer quantidadeDisponivel;
 
+	@ManyToOne
+	@JoinColumn(name = "autor_id")
+	private AutorEntity autor;
+
 }
