@@ -3,13 +3,13 @@ spring:
     name: bibliotecaApi
 
   datasource:
-    url: jdbc:mysql://localhost:3307/library_db?createDatabaseIfNotExist=true
-    username: ${DB_USERNAME}
+    url: ${DB_URL}
+    username: ${DB_USER}
     password: ${DB_PASSWORD}
 
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
     properties:
       hibernate:
         format_sql: true
