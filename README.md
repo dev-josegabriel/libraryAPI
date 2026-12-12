@@ -1,13 +1,13 @@
-# libraryAPI
+# bibliotecaApi
 
-API REST em Java com Spring Boot para gerenciar livros.
+API REST em Java com Spring Boot para gerenciar o acervo de uma biblioteca.
 
 ## Stack
 
 - Java 21
 - Spring Boot 4.2.0
 - Spring Data JPA
-- MySQL
+- PostgreSQL (hospedado no Supabase)
 - Bean Validation
 - Lombok
 - Springdoc OpenAPI (Swagger)
@@ -15,36 +15,43 @@ API REST em Java com Spring Boot para gerenciar livros.
 
 ## Endpoints
 
-Base: `/v1/book`
+Base: `/livros`
 
 | Método | Endpoint | Descrição |
 | ------ | -------- | --------- |
-| POST | `/v1/book` | Cria um novo livro |
-| GET | `/v1/book` | Lista todos os livros |
-| GET | `/v1/book/{id}` | Busca um livro pelo ID |
-| PUT | `/v1/book/{id}` | Atualiza um livro pelo ID |
-| DELETE | `/v1/book/{id}` | Remove um livro pelo ID |
+| POST | `/livros` | Cadastra um novo livro |
+| GET | `/livros` | Lista todos os livros |
 
-Respostas de erro: `400` para dados inválidos, `404` para livro não encontrado e `409` para ISBN duplicado.
+Respostas de erro: `409` para ISBN duplicado.
 
 ## Como rodar
 
-Pré-requisitos: Java 21 e MySQL rodando em `localhost:3307`. O banco `library_db` é criado automaticamente.
+Pré-requisitos: Java 21 e um banco PostgreSQL (ex: um projeto no [Supabase](https://supabase.com)).
+
+Configure as variáveis de ambiente antes de subir a aplicação:
+
+```bash
+DB_URL=jdbc:postgresql://<host>:<porta>/postgres
+DB_USER=postgres.<project-ref>
+DB_PASSWORD=<sua-senha>
+```
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-A API sobe em `http://localhost:8082`.
+A API sobe em `http://localhost:8080`.
 
-Documentação interativa (Swagger): `http://localhost:8082/swagger-ui.html`
+Documentação interativa (Swagger): `http://localhost:8080/swagger-ui.html`
 
 Exemplo:
 
 ```bash
-curl http://localhost:8082/v1/book
+curl -X POST http://localhost:8080/livros \
+  -H "Content-Type: application/json" \
+  -d '{"titulo":"Dom Casmurro","isbn":"9788508134369","anoPublicacao":1899,"quantidadeTotal":3,"quantidadeDisponivel":3}'
 ```
 
 ## Status
 
-Em desenvolvimento — próximo passo: paginação no `GET /v1/book`.
+Em desenvolvimento — próximo passo: relacionamento com a entidade Autor.
